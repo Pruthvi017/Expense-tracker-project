@@ -17,6 +17,10 @@ def add_expense():
     category = input("Enter the expense category: ")
     description = input("Enter the expense description: ")
 
+    if not category or not description:
+        print("Category and description cannot be empty.\n")
+        return
+
     new_expense = {
         'amount': amount,
         'category': category,
@@ -39,7 +43,7 @@ def view_expenses():
         print(f"Amount: {expense['amount']} Rs.")
         print(f"Category: {expense['category']}")
         print(f"Description: {expense['description']}\n")
-        total += expense['amount']
+        total = calculate_total_expenses()
 
     print(f"Total expenses: {total} Rs.\n")
 
